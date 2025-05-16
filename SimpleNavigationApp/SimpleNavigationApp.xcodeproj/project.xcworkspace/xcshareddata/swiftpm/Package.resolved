@@ -1,5 +1,5 @@
 {
-  "originHash" : "c5bd83a0a80752c1fe01c4c9a909705707dbdc0c65b7065b2762bc89ca9283a4",
+  "originHash" : "704ff3ed402c22a99f4e8445a6e102a73e9ad819ddef2518d587cefa8daaf221",
   "pins" : [
     {
       "identity" : "mapbox-common-ios",
@@ -62,6 +62,15 @@
       "state" : {
         "revision" : "a9ef284deae227c6111c27a3535098c1e9a9d8e3",
         "version" : "2.1.1"
+      }
+    },
+    {
+      "identity" : "mapboxgeocoder.swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mapbox/MapboxGeocoder.swift.git",
+      "state" : {
+        "revision" : "10c497840c9e1142194563f402ddc903310a935d",
+        "version" : "0.15.0"
       }
     },
     {
