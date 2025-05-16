@@ -120,7 +120,9 @@ extension AppDelegate: CarPlayManagerDelegate {
         return MapboxNavigationService(indexedRouteResponse: indexedRouteResponse,
                                        customRoutingProvider: nil,
                                        credentials: NavigationSettings.shared.directions.credentials,
-                                       simulating: desiredSimulationMode)
+                                       locationSource: simulatedLocationManager,
+                                       //simulating: desiredSimulationMode)
+                                       simulating: .never)
     }
     
     func carPlayManager(_ carPlayManager: CarPlayManager, didPresent navigationViewController: CarPlayNavigationViewController) {
@@ -303,7 +305,7 @@ extension AppDelegate: CarPlayManagerDelegate {
 // MARK: - CarPlaySearchControllerDelegate methods
 
 extension AppDelegate: CarPlaySearchControllerDelegate {
-    
+
     struct MaximumSearchResults {
         static var initial: UInt = 5
         static var extended: UInt = 10

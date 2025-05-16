@@ -723,10 +723,20 @@ class ViewController: UIViewController {
     func navigationService(indexedRouteResponse: IndexedRouteResponse) -> NavigationService {
         let mode: SimulationMode = simulationButton.isSelected ? .always : .inTunnels
         
+        #if false
         return MapboxNavigationService(indexedRouteResponse: indexedRouteResponse,
                                        customRoutingProvider: nil,
                                        credentials: NavigationSettings.shared.directions.credentials,
                                        simulating: mode)
+        #else
+        return MapboxNavigationService(indexedRouteResponse: indexedRouteResponse,
+                                       customRoutingProvider: nil,
+                                       credentials: NavigationSettings.shared.directions.credentials,
+                                       //locationSource: simulatedLocationManager,
+                                       locationSource: (UIApplication.shared.delegate as? AppDelegate)?.simulatedLocationManager,
+                                       //simulating: mode)
+                                       simulating: .never)
+        #endif
     }
     
     // MARK: - Utility methods

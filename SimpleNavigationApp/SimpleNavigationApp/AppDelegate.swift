@@ -1,4 +1,5 @@
 import UIKit
+import MapboxDirections
 import MapboxNavigation
 import MapboxCoreNavigation
 import CarPlay
@@ -61,6 +62,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var recentItems: [RecentItem] = RecentItem.loadDefaults()
     var recentSearchText: String? = ""
     
+    // SimulatedLocationManager
+    let tokyo = CLLocationCoordinate2D(latitude: 35.68049456745069, longitude: 139.76885186225746)
+    let ueno = CLLocationCoordinate2D(latitude: 35.713573290954976, longitude: 139.77791816465614)
+    
+    var locationProvider: SimulatedRouteLocationProvider!
+    var simulatedLocationManager: SimulatedRouteLocationManager!
+    
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let historyRecordingUrl = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -79,6 +87,27 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
         
         listMapboxFrameworks()
+        
+        //----
+        let simlulatedRouteOptions = NavigationRouteOptions(coordinates: [
+            tokyo,
+            ueno
+        ])
+        
+        Directions.shared.calculate(simlulatedRouteOptions) { [weak self] (session, result) in
+            switch result {
+            case .failure(let error):
+                print(error.localizedDescription)
+            case .success(let response):
+                guard let self = self else { return }
+                
+                guard let simulatedRoute = response.routes?.first else {return}
+                print("simulatedRoute: \(simulatedRoute.description)")
+                simulatedLocationManager = SimulatedRouteLocationManager(route: simulatedRoute)
+                locationProvider = SimulatedRouteLocationProvider(locationManager: simulatedLocationManager)
+            }
+        }
+        //----
         
         return true
     }
