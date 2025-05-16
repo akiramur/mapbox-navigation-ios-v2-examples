@@ -67,9 +67,9 @@ extension AppDelegate: CPApplicationDelegate {
 // MARK: - CarPlayManagerDelegate methods
 
 extension AppDelegate: CarPlayManagerDelegate {
-    /*
+    
     func carPlayManager(_ carPlayManager: CarPlayManager, didBeginNavigationWith service: NavigationService) {
-        
+        /*
         guard let navigationViewController = self.window?.rootViewController?.presentedViewController as? NavigationViewController else {
             return
         }
@@ -77,8 +77,10 @@ extension AppDelegate: CarPlayManagerDelegate {
         if let synthesizer = navigationViewController.voiceController.speechSynthesizer as? MultiplexedSpeechSynthesizer {
             synthesizer.speechSynthesizers = []
         }
+         */
+        service.delegate = self
     }
-    */
+    
     func carPlayManager(_ carPlayManager: CarPlayManager, didAdd finalDestinationAnnotation: PointAnnotation, to parentViewController: UIViewController, pointAnnotationManager: PointAnnotationManager) {
         pointAnnotationManager.annotations = []
     }
@@ -548,3 +550,17 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
                                                             from: window)
     }
 }
+
+extension AppDelegate: NavigationServiceDelegate {
+    func navigationService(_ service: NavigationService, shouldRerouteFrom location: CLLocation) -> Bool {
+        // Your code here to decide whether to reroute or not
+        return true
+    }
+    
+    func navigationService(_ service: NavigationService, willRerouteFrom location: CLLocation) {
+        print("willRerouteFrom")
+
+    }
+    
+}
+

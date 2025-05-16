@@ -573,6 +573,23 @@ class ViewController: UIViewController {
     }
     
     func requestRoute() {
+        
+        #if true
+        waypoints = [
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 31.986020698586376, longitude: 34.89671498981467), name: "POI 1 - Intro"),
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 31.988768165704414, longitude: 34.89898123508895), name: "Directions"),
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 31.98777487301638, longitude: 34.89445366627181), name: "About UCPlaces"),
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 31.9931253887115, longitude: 34.88416471249068), name: "Directions"),
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 31.996875046559918, longitude: 34.87411236930263), name: "Directions"),
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 31.995870752283622, longitude: 34.87102414089811), name: "Directions"),
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 31.99650654121725, longitude: 34.867879250828146), name: "Audio point 7"),
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 31.996634210288317, longitude: 34.8708742724694), name: "Directions"),
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 31.997389700463025, longitude: 34.873946072343706), name: "Reminder"),
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 31.998436912718986, longitude: 34.87169771063697), name: "Entry to parking lot"),
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 31.998875925105548, longitude: 34.87135170567405), name: "Final destination")
+        ]
+        #endif
+        
         guard waypoints.count > 0 else { return }
         guard let currentLocation = passiveLocationManager?.location else {
             print("User location is not valid. Make sure to enable Location Services.")
@@ -732,9 +749,7 @@ class ViewController: UIViewController {
         return MapboxNavigationService(indexedRouteResponse: indexedRouteResponse,
                                        customRoutingProvider: nil,
                                        credentials: NavigationSettings.shared.directions.credentials,
-                                       //locationSource: simulatedLocationManager,
                                        locationSource: (UIApplication.shared.delegate as? AppDelegate)?.simulatedLocationManager,
-                                       //simulating: mode)
                                        simulating: .never)
         #endif
     }
@@ -852,4 +867,9 @@ extension ViewController: NavigationViewControllerDelegate {
         dismissActiveNavigationViewController()
         clearNavigationMapView()
     }
+    
+    func navigationViewController(_ navigationViewController: NavigationViewController, shouldRerouteFrom location: CLLocation) -> Bool {
+        return true
+    }
+    
 }

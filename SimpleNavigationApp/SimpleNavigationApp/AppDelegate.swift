@@ -61,11 +61,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     var recentItems: [RecentItem] = RecentItem.loadDefaults()
     var recentSearchText: String? = ""
-    
-    // SimulatedLocationManager
-    let tokyo = CLLocationCoordinate2D(latitude: 35.68049456745069, longitude: 139.76885186225746)
-    let ueno = CLLocationCoordinate2D(latitude: 35.713573290954976, longitude: 139.77791816465614)
-    
+        
     var locationProvider: SimulatedRouteLocationProvider!
     var simulatedLocationManager: SimulatedRouteLocationManager!
     
@@ -89,10 +85,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         listMapboxFrameworks()
         
         //----
-        let simlulatedRouteOptions = NavigationRouteOptions(coordinates: [
-            tokyo,
-            ueno
-        ])
+        // let's set the current poistion here 31.985161209638754, 34.89374064306295
+        let coordinates = [
+            CLLocationCoordinate2D(latitude: 31.985161209638754, longitude: 34.89374064306295),
+            CLLocationCoordinate2D(latitude: 31.987657664534375, longitude:34.8998566910912),
+            CLLocationCoordinate2D(latitude: 31.988847345097884, longitude: 34.88828252892399)
+        ]
+
+            
+        let simlulatedRouteOptions = NavigationRouteOptions(coordinates: coordinates)
         
         Directions.shared.calculate(simlulatedRouteOptions) { [weak self] (session, result) in
             switch result {
