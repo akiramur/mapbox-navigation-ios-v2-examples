@@ -371,7 +371,7 @@
 			repositoryURL = "https://github.com/mapbox/mapbox-navigation-ios.git";
 			requirement = {
 				kind = exactVersion;
-				version = 2.19.0;
+				version = 2.20.0;
 			};
 		};
 		BDF98A882D66EBF900331D66 /* XCRemoteSwiftPackageReference "MapboxGeocoder.swift" */ = {

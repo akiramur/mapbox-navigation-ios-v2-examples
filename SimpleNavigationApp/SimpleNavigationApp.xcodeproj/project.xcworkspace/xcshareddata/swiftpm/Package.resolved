@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mapbox/mapbox-navigation-ios.git",
       "state" : {
-        "revision" : "57bbe05d2eb05b872a4494b2be1eb008b73dd520",
-        "version" : "2.19.0"
+        "revision" : "6cc1327c9213a950ed515ec985a404d1302da976",
+        "version" : "2.20.0"
       }
     },
     {

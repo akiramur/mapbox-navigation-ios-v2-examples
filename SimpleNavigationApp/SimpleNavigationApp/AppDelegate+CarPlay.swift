@@ -134,7 +134,26 @@ extension AppDelegate: CarPlayManagerDelegate {
         // Example of building highlighting in 3D.
         navigationViewController.waypointStyle = .extrudedBuilding
         
+        
         guard let navigationMapView = navigationViewController.navigationMapView else { return }
+        
+        #if true
+        if let navigationViewportDataSource = navigationMapView.navigationCamera.viewportDataSource as? NavigationViewportDataSource {
+            navigationViewportDataSource.options.followingCameraOptions.zoomUpdatesAllowed = false
+            navigationViewportDataSource.followingCarPlayCamera.zoom = 5.0
+            navigationViewportDataSource.followingCarPlayCamera.pitch = 45.0
+        }
+        #else
+        let customViewportDataSource = CustomViewportDataSource(navigationMapView.mapView, viewportDataSourceType: .active)
+        customViewportDataSource.options.followingCameraOptions.zoomUpdatesAllowed = false
+        customViewportDataSource.options.followingCameraOptions.pitchUpdatesAllowed = false
+        customViewportDataSource.followingCarPlayCamera.zoom = 5.0
+        customViewportDataSource.followingCarPlayCamera.pitch = 0.0
+        navigationMapView.navigationCamera.viewportDataSource = customViewportDataSource
+        
+        //navigationMapView.navigationCamera.cameraStateTransition = CustomCameraStateTransition(navigationMapView.mapView)
+        #endif
+        
         // Provide the custom layer position for route line in active navigation.
         let route = navigationViewController.navigationService.route
         if navigationMapView.mapView.mapboxMap.style.layerExists(withId: "road-intersection") {
@@ -520,6 +539,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
         appDelegate.carPlayManager.templateApplicationScene(templateApplicationScene,
                                                             didConnectCarInterfaceController: interfaceController,
                                                             to: window)
+        
         // NOTE: When CarPlay is connected, we check if there is an active navigation in progress and start CarPlay
         //       navigation as well, otherwise, CarPlay will be in passive navigation and stay out of sync with iOS app. 
         if appDelegate.currentAppRootViewController?.activeNavigationViewController != nil {
