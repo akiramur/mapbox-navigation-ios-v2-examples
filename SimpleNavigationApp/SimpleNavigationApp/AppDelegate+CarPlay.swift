@@ -137,7 +137,7 @@ extension AppDelegate: CarPlayManagerDelegate {
         
         guard let navigationMapView = navigationViewController.navigationMapView else { return }
         
-        #if true
+        #if false
         if let navigationViewportDataSource = navigationMapView.navigationCamera.viewportDataSource as? NavigationViewportDataSource {
             navigationViewportDataSource.options.followingCameraOptions.zoomUpdatesAllowed = false
             navigationViewportDataSource.followingCarPlayCamera.zoom = 5.0
@@ -147,8 +147,12 @@ extension AppDelegate: CarPlayManagerDelegate {
         let customViewportDataSource = CustomViewportDataSource(navigationMapView.mapView, viewportDataSourceType: .active)
         customViewportDataSource.options.followingCameraOptions.zoomUpdatesAllowed = false
         customViewportDataSource.options.followingCameraOptions.pitchUpdatesAllowed = false
-        customViewportDataSource.followingCarPlayCamera.zoom = 5.0
-        customViewportDataSource.followingCarPlayCamera.pitch = 0.0
+        customViewportDataSource.followingCarPlayCamera.zoom = 15.0
+        customViewportDataSource.followingMobileCamera.zoom = 15.0
+        customViewportDataSource.followingCarPlayCamera.pitch = 45.0
+        customViewportDataSource.followingMobileCamera.pitch = 45.0
+        
+        
         navigationMapView.navigationCamera.viewportDataSource = customViewportDataSource
         
         //navigationMapView.navigationCamera.cameraStateTransition = CustomCameraStateTransition(navigationMapView.mapView)
